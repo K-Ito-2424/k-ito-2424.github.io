@@ -22,7 +22,9 @@
             {{ if eq .source_title $title }}{{ $title = .title }}{{ $translated = true }}{{ end }}
           {{ end }}
           <li class="rm-item">
-            <h3><a href="{{ .url }}?lang=en">{{ $title }}</a></h3>
+            {{ $link := printf "%s?lang=en" .url }}
+            {{ if eq $scope "publications" }}{{ $link = .paper_url | default (printf "/paper-records/%s/" .id | relURL) }}{{ end }}
+            <h3><a href="{{ $link }}">{{ $title }}</a></h3>
             {{ with .authors }}<p class="rm-authors">{{ partial "english-text.html" . }}</p>{{ end }}
             {{ range .details }}<p class="rm-details">{{ partial "english-text.html" . }}</p>{{ end }}
             {{ with .labels }}<div class="rm-labels">{{ range . }}<span>{{ partial "english-text.html" . }}</span>{{ end }}</div>{{ end }}

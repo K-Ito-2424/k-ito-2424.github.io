@@ -1,0 +1,12 @@
+{{ define "main" }}
+<main class="universal-wrapper rm-publications rm-records" lang="en">
+  <link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130-links">
+  <header class="rm-page-header"><p class="rm-eyebrow">PUBLICATION RECORD</p><h1 class="rm-record-title">{{ .Title }}</h1></header>
+  <p class="rm-authors">{{ .Params.authors_text }}</p>
+  {{ range .Params.citation_details }}<p class="rm-details">{{ . }}</p>{{ end }}
+  {{ with .Params.citation_labels }}<div class="rm-labels">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+  {{ with .Params.original_title }}<details class="rm-original"><summary>Original Japanese title</summary><p lang="ja">{{ . }}</p></details>{{ end }}
+  <p class="rm-source">Bibliographic information is synchronized from <a href="{{ .Params.source_record }}">the original source record</a>.</p>
+  <p><a href="{{ "publication/" | relURL }}">All publications</a></p>
+</main>
+{{ end }}

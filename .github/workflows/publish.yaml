@@ -58,7 +58,9 @@ jobs:
           extended: true
       - name: Build
         if: steps.sync.outputs.publish == 'true'
-        run: hugo --minify
+        run: |
+          python scripts/build_publication_pages.py
+          hugo --minify
       - name: Commit verified researchmap changes
         if: github.event_name != 'push' && steps.sync.outputs.publish == 'true'
         run: |

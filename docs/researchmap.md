@@ -34,6 +34,7 @@ Hugo Extended 0.123.3 を使用します。GitHub Pages のワークフローも
 Hugo Blox Bootstrap v5.9.7 が指定する Core v0.3.1 / SEO v0.2.2 と組み合わせています。
 
 ```sh
+python3 scripts/build_publication_pages.py
 hugo --minify
 ```
 
@@ -55,6 +56,11 @@ hugo --minify
 全項目に researchmap の詳細ページへのリンクがあります。
 既存の `content/publication/` の個別ページ・PDF・引用データは維持しています。
 新しい一覧は JSON を表示元とし、既存個別ページのメタデータは自動で書き換えません。
+
+Publications のタイトルは DOI を優先して原典へ直接リンクします。
+DOI がない場合は公開APIの原典URLを使い、どちらもない場合はサイト内の個別書誌ページへリンクします。
+`scripts/build_publication_pages.py` は後者のページを `content/paper-records/` に生成します。
+生成ファイルは Git 管理対象外で、日次同期後のビルドでも毎回作成します。
 
 ## ローカルから再取得する場合
 

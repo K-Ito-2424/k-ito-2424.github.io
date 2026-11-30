@@ -76,6 +76,16 @@ class ResearchmapTests(unittest.TestCase):
         self.assertEqual(data['sections'][0]['count'], 2)
         self.assertEqual(urls, [rm.API + '/published_papers?start=2&limit=100'])
 
+    def test_paper_link_prefers_doi_and_ignores_index_records(self):
+        paper = self.api_paper()
+        paper['identifiers'] = {'doi': ['10.1234/example']}
+        paper['see_also'] = [{'label': 'url', '@id': 'https://publisher.example/paper'}]
+        self.assertEqual(rm.api_record(paper, 'published_papers')['paper_url'], 'https://doi.org/10.1234/example')
+        del paper['identifiers']
+        self.assertEqual(rm.api_record(paper, 'published_papers')['paper_url'], 'https://publisher.example/paper')
+        paper['see_also'] = [{'label': 'j_global', '@id': 'https://jglobal.jst.go.jp/record'}]
+        self.assertNotIn('paper_url', rm.api_record(paper, 'published_papers'))
+
     def test_api_rejects_private_wrong_user_and_duplicates(self):
         private = self.api_paper(); private['display'] = 'researchers_only'
         wrong = self.api_payload(); wrong['rm:user_id'] = 'another-user'

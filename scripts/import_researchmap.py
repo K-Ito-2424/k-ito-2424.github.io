@@ -283,9 +283,20 @@ def api_record(item, key):
     for role, label in [('lead', 'First author'), ('corresponding', 'Corresponding author')]:
         if role in item.get('published_paper_owner_roles', []):
             labels.append(label)
-    return {'id': id, 'title': title, 'authors': authors,
+    record = {'id': id, 'title': title, 'authors': authors,
             'details': list(filter(None, details)), 'labels': labels,
             'url': f'{SOURCE}/{key}/{id}'}
+    if key in {'published_papers', 'misc'}:
+        dois = item.get('identifiers', {}).get('doi', [])
+        if dois and re.fullmatch(r'10\.\d{4,9}/\S+', dois[0]):
+            record['paper_url'] = 'https://doi.org/' + dois[0]
+        else:
+            for link in item.get('see_also', []):
+                url = link.get('@id', '')
+                if link.get('label') == 'url' and url.startswith('https://') and 'researchmap.jp' not in url:
+                    record['paper_url'] = url
+                    break
+    return record
 
 
 def read_api(payload, date, fetch=fetch_public):
