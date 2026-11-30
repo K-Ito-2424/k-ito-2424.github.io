@@ -75,3 +75,7 @@
 .rm-research-home #social-harmony>.rm-primary-figure{grid-column:1 / -1;order:0}
 .rm-research-home #social-harmony>.rm-secondary-figure{order:0}
 .rm-records h1.rm-record-title{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.25;letter-spacing:-.025em}
+.rm-research-feature>.rm-feature-header{grid-column:1 / -1}
+.rm-feature-header h3{margin-bottom:0}
+.rm-research-home #new-words>.rm-primary-figure{grid-column:1 / -1}
+.rm-research-home #new-words>.rm-feature-copy{grid-column:1 / -1;max-width:52rem}

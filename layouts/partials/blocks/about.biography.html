@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130-links2">
+<link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130-figures">
 <div class="rm-profile rm-research-home" lang="en">
   <header class="rm-hero">
     <div class="rm-hero-main">
@@ -24,11 +24,17 @@
     <div class="rm-research-heading"><div><p class="rm-eyebrow">RESEARCH INTERESTS</p><h2 id="research-title">Three perspectives on group life</h2></div><a href="{{ "publication/" | relURL }}">All publications</a></div>
     {{ range site.Data.research_features }}
     <article id="{{ .id }}" class="rm-research-feature" aria-labelledby="{{ .id }}-title">
+      {{ if .figure_secondary }}
+      <header class="rm-feature-header">
+        <p class="rm-feature-topic">{{ .topic }}</p>
+        <h3 id="{{ .id }}-title">{{ .title }}</h3>
+      </header>
+      {{ end }}
       <figure class="rm-primary-figure">
-        {{ if .figure_secondary }}<a href="{{ .figure | relURL }}" aria-label="View the sharedness concept figure at full size">{{ end }}
+        {{ if or .figure_secondary .figure_download }}<a href="{{ .figure | relURL }}" aria-label="View the research figure at full size">{{ end }}
         <img src="{{ .figure | relURL }}" width="{{ .figure_width | default 600 }}" height="{{ .figure_height | default 410 }}" alt="{{ .alt }}" loading="lazy">
-        {{ if .figure_secondary }}</a>{{ end }}
-        <figcaption>{{ .caption }}{{ with .figure_source }} <a href="{{ . }}">Original figure (CC BY).</a>{{ end }}</figcaption>
+        {{ if or .figure_secondary .figure_download }}</a>{{ end }}
+        <figcaption>{{ .caption }}{{ with .figure_source }} <a href="{{ . }}">Original figure (CC BY).</a>{{ end }}{{ with .figure_download }} <a href="{{ . | relURL }}">View full-size figure (PDF).</a>{{ end }}</figcaption>
       </figure>
       {{ with .figure_secondary }}
       <figure class="rm-secondary-figure">
@@ -37,8 +43,10 @@
       </figure>
       {{ end }}
       <div class="rm-feature-copy">
+        {{ if not .figure_secondary }}
         <p class="rm-feature-topic">{{ .topic }}</p>
         <h3 id="{{ .id }}-title">{{ .title }}</h3>
+        {{ end }}
         <p>{{ .summary }}</p><p>{{ .finding }}</p>
         <div class="rm-paper-reference"><p>{{ .paper }}</p><p class="rm-paper-venue">{{ .venue }} · {{ .year }}</p></div>
         <div class="rm-paper-links"><a href="{{ .url }}">Read the paper</a>{{ with .dataset }}<a href="{{ . }}">Explore the dataset</a>{{ end }}</div>

@@ -9,9 +9,12 @@
     "venue": "Scientific Reports",
     "year": 2026,
     "url": "https://doi.org/10.1038/s41598-026-80001-6",
-    "figure": "figures/new-words.svg",
-    "alt": "The study compares discussions with and without a new word proposal across recruitment waves. Each group includes one human and four disclosed language model agents, with collective identity measured before and after discussion.",
-    "caption": "Comparing identity before and after discussion across recruitment waves. The proposal did not produce a significant between-wave difference."
+    "figure": "figures/scirep-new-words.png",
+    "alt": "Illustrated discussion of the word Kokoro Tone between a human and four LLM agents, alongside the two-wave comparison of changes in human-reported group identification.",
+    "caption": "Study overview: discussions with one human and four LLM agents, with and without neologism exposure across recruitment waves. Figure supplied by the author.",
+    "figure_width": 2200,
+    "figure_height": 866,
+    "figure_download": "figures/scirep-new-words.pdf"
   },
   {
     "id": "social-harmony",
