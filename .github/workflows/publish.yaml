@@ -2,8 +2,12 @@ name: Deploy Hugo site
 on:
   push:
     branches: [ "main" ]
+  # 06:17 JST daily. GitHub may delay scheduled runs.
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -13,29 +17,67 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: true
           fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test researchmap importer
+        run: python -m unittest discover -s tests -v
+      - name: Sync public researchmap achievements
+        id: sync
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "push" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            python scripts/import_researchmap.py --fetch
+            if git diff --quiet -- data/researchmap.json; then
+              echo "publish=false" >> "$GITHUB_OUTPUT"
+              echo "researchmap: no changes; keeping current deployment" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "publish=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - uses: actions/setup-go@v5
+        if: steps.sync.outputs.publish == 'true'
         with:
           go-version: '1.22'
       - name: Install Hugo
+        if: steps.sync.outputs.publish == 'true'
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: '0.123.3'
           extended: true
       - name: Build
+        if: steps.sync.outputs.publish == 'true'
         run: hugo --minify
+      - name: Commit verified researchmap changes
+        if: github.event_name != 'push' && steps.sync.outputs.publish == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/researchmap.json
+          git commit -m "Update achievements from public researchmap"
+          git push origin HEAD:main
       - name: Upload Pages artifact
+        if: steps.sync.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
     steps:

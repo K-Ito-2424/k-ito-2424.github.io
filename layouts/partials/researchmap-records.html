@@ -2,7 +2,7 @@
 {{ $scope := .scope | default "all" }}
 <link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130">
 <div class="rm-records" lang="ja">
-  <p class="rm-source"><a href="{{ $data.source }}">researchmap</a> の公開情報に基づく業績一覧。確認日：{{ $data.retrieved_on }}。</p>
+  <p class="rm-source"><a href="{{ $data.source }}">researchmap</a> の公開情報と毎日同期しています。最終反映日：{{ $data.retrieved_on }}。</p>
   <nav class="rm-section-nav" aria-label="業績の分類">
     {{ range $data.sections }}
       {{ if or (eq $scope "all") (and (eq $scope "publications") (in (slice "published_papers" "misc") .id)) }}
