@@ -1,0 +1,45 @@
+[
+  {
+    "id": "social-harmony",
+    "topic": "Shared understanding & well-being",
+    "title": "How do teams share a sense of how they are doing?",
+    "summary": "People in the same team may experience different levels of happiness while still sharing an understanding of the team's atmosphere. I study this shared understanding as a way to make social harmony more concrete and measurable.",
+    "finding": "Using employees' daily ratings and diaries, we developed score-based and text-based sharedness indices. Both were positively associated with individual well-being. The findings are correlational; whether changing sharedness improves well-being remains an open question.",
+    "paper": "Social harmony at work: A sharedness index linking team atmosphere to individual well-being in a Japanese company",
+    "venue": "PLOS ONE",
+    "year": 2025,
+    "url": "https://doi.org/10.1371/journal.pone.0336368",
+    "figure": "figures/sharedness.svg",
+    "alt": "Two teams compare their views of the same team atmosphere. One team's views differ; the other team's views converge. Sharedness captures that agreement, rather than equality of personal happiness.",
+    "caption": "Sharedness concerns agreement about the team's atmosphere, rather than identical personal feelings. Conceptual illustration."
+  },
+  {
+    "id": "complaint-targets",
+    "topic": "Social expression & its targets",
+    "title": "When we complain, who or what is the target?",
+    "summary": "Complaints can reveal how people interpret their social world. Looking beyond whether a post is negative, I investigate the scope of its target: the speaker, other people, a group, or a non-human situation.",
+    "finding": "We created JaGUCHI, a dataset of 6,418 Japanese complaint tweets, and benchmarked models for identifying complaints and their target scopes. This offers a way to study differences in expressions of dissatisfaction across social contexts.",
+    "paper": "Complaints with Target Scope Identification on Social Media",
+    "venue": "Informatica",
+    "year": 2023,
+    "url": "https://doi.org/10.31449/inf.v47i3.4758",
+    "dataset": "https://github.com/sociocom/JaGUCHI",
+    "figure": "figures/complaint-targets.svg",
+    "alt": "A complaint can target the speaker, other people, a group, or a non-human situation. The diagram distinguishes these four target scopes using illustrative examples.",
+    "caption": "Four target scopes make the social direction of a complaint explicit. Examples are illustrative, not dataset quotations."
+  },
+  {
+    "id": "new-words",
+    "topic": "Distinctive language & collective identity",
+    "title": "Can a new word become a symbol of “us”?",
+    "summary": "Groups often develop distinctive words, even when existing expressions would suffice. I explore how such language relates to a sense of belonging, using temporary groups containing one human participant and four disclosed language model agents.",
+    "finding": "We compared identity change across recruitment waves with and without a proposed new word. There was no significant difference between waves. An exploratory association between favorable word ratings and identity change did not survive correction for multiple testing.",
+    "paper": "Proposed new words and collective identity in human and language model agent groups",
+    "venue": "Scientific Reports",
+    "year": 2026,
+    "url": "https://doi.org/10.1038/s41598-026-80001-6",
+    "figure": "figures/new-words.svg",
+    "alt": "The study compares discussions with and without a new word proposal across recruitment waves. Each group includes one human and four disclosed language model agents, with collective identity measured before and after discussion.",
+    "caption": "Comparing identity before and after discussion across recruitment waves. The proposal did not produce a significant between-wave difference."
+  }
+]

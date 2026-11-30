@@ -1,31 +1,36 @@
 {{ $data := site.Data.researchmap }}
-{{ $scope := .scope | default "all" }}
-<link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130">
-<div class="rm-records" lang="ja">
-  <p class="rm-source"><a href="{{ $data.source }}">researchmap</a> の公開情報と毎日同期しています。最終反映日：{{ $data.retrieved_on }}。</p>
-  <nav class="rm-section-nav" aria-label="業績の分類">
-    {{ range $data.sections }}
-      {{ if or (eq $scope "all") (and (eq $scope "publications") (in (slice "published_papers" "misc") .id)) }}
-        <a href="#{{ .id }}">{{ .title }} <span>{{ .count }}</span></a>
-      {{ end }}
-    {{ end }}
+{{ $scope := .scope | default "activities" }}
+{{ $allowed := slice "presentations" "social_contribution" }}
+{{ if eq $scope "publications" }}{{ $allowed = slice "published_papers" "misc" }}{{ end }}
+{{ $titles := dict "published_papers" "Papers" "misc" "MISC" "presentations" "Talks & Presentations" "social_contribution" "Public Engagement" }}
+<link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130-research">
+<div class="rm-records" lang="en">
+  <p class="rm-source">Updated daily from <a href="{{ $data.source }}?lang=en">researchmap</a>. Last content update: {{ $data.retrieved_on }}.</p>
+  <nav class="rm-section-nav" aria-label="{{ if eq $scope "publications" }}Publication{{ else }}Activity{{ end }} categories">
+    {{ range $data.sections }}{{ if in $allowed .id }}
+      <a href="#{{ .id }}">{{ index $titles .id }} <span>{{ .count }}</span></a>
+    {{ end }}{{ end }}
   </nav>
-  {{ range $data.sections }}
-    {{ if or (eq $scope "all") (and (eq $scope "publications") (in (slice "published_papers" "misc") .id)) }}
-      <section id="{{ .id }}" class="rm-section" aria-labelledby="title-{{ .id }}">
-        <h2 id="title-{{ .id }}">{{ .title }} <span class="rm-count">{{ .count }}</span></h2>
-        <ul class="rm-items">
-          {{ range .items }}
-            <li class="rm-item">
-              <h3><a href="{{ .url }}">{{ .title }}</a></h3>
-              {{ with .authors }}<p class="rm-authors">{{ . }}</p>{{ end }}
-              {{ range .details }}<p class="rm-details">{{ . }}</p>{{ end }}
-              {{ with .labels }}<div class="rm-labels">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
-            </li>
+  {{ range $data.sections }}{{ if in $allowed .id }}
+    <section id="{{ .id }}" class="rm-section" aria-labelledby="title-{{ .id }}">
+      <h2 id="title-{{ .id }}">{{ index $titles .id }} <span class="rm-count">{{ .count }}</span></h2>
+      <ul class="rm-items">
+        {{ range .items }}
+          {{ $title := .title }}
+          {{ $translated := false }}
+          {{ with index site.Data.english.records .id }}
+            {{ if eq .source_title $title }}{{ $title = .title }}{{ $translated = true }}{{ end }}
           {{ end }}
-        </ul>
-      </section>
-    {{ end }}
-  {{ end }}
-  <p class="rm-source">表記・分類は researchmap に準拠しています。最新情報・詳細は各項目のリンク先をご覧ください。</p>
+          <li class="rm-item">
+            <h3><a href="{{ .url }}?lang=en">{{ $title }}</a></h3>
+            {{ with .authors }}<p class="rm-authors">{{ partial "english-text.html" . }}</p>{{ end }}
+            {{ range .details }}<p class="rm-details">{{ partial "english-text.html" . }}</p>{{ end }}
+            {{ with .labels }}<div class="rm-labels">{{ range . }}<span>{{ partial "english-text.html" . }}</span>{{ end }}</div>{{ end }}
+            {{ if $translated }}<details class="rm-original"><summary>Original Japanese title</summary><p lang="ja">{{ .title }}</p></details>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}{{ end }}
+  <p class="rm-source">English translations are provided for Japanese-language titles. Original records and further details are available on researchmap.</p>
 </div>

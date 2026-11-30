@@ -56,10 +56,15 @@ class ResearchmapTests(unittest.TestCase):
         paper = data['sections'][0]['items'][0]
         self.assertEqual(paper['title'], 'A paper')
         self.assertEqual(paper['authors'], 'Kazuhiro Ito')
-        self.assertEqual(paper['details'], ['A Journal 2026年11月'])
-        self.assertEqual(paper['labels'], ['査読有り', '筆頭著者'])
-        self.assertEqual(rm.date_text('2026'), '2026年')
-        self.assertEqual(rm.date_text('9999'), '現在')
+        self.assertEqual(paper['details'], ['A Journal Nov 2026'])
+        self.assertEqual(paper['labels'], ['Peer reviewed', 'First author'])
+        self.assertEqual(rm.date_text('2026'), '2026')
+        self.assertEqual(rm.date_text('9999'), 'Present')
+        self.assertEqual(rm.date_text('2026-11-16'), 'Nov 16, 2026')
+        self.assertEqual(rm.local_text({'ja': '日本語', 'en': 'English'}), 'English')
+        for invalid in ['2026-00', '2026-13', '2026-02-30']:
+            with self.assertRaises(ValueError):
+                rm.date_text(invalid)
 
     def test_api_follows_pagination(self):
         urls = []

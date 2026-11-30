@@ -1,0 +1,124 @@
+{
+  "records": {
+    "55060539": {
+      "source_title": "利用目的および利用行動を考慮したソーシャルメディア断ちの幸福感への影響の解析",
+      "title": "Effects of Social Media Abstinence on Well-Being: Considering Usage Purposes and Behaviors"
+    },
+    "55060428": {
+      "source_title": "人間はLLMエージェントの話し方をまねるか？",
+      "title": "Do Humans Imitate the Speaking Styles of LLM Agents?"
+    },
+    "55060280": {
+      "source_title": "ココロトーン：造語がチームを結びつける",
+      "title": "Kokorotone: Coined Words Connect Teams"
+    },
+    "55060294": {
+      "source_title": "単一エージェントとマルチエージェントの生成多様性の評価",
+      "title": "Evaluating the Generative Diversity of Single-Agent and Multi-Agent Systems"
+    },
+    "55060439": {
+      "source_title": "Well-being, Smart, and AI: アカデミックバズワードの分析と予測",
+      "title": "Well-being, Smart, and AI: Analyzing and Predicting Academic Buzzwords"
+    },
+    "52394176": {
+      "source_title": "多様な客観的解釈を反映した主体性コーパス構築と予備的分析",
+      "title": "Building and Exploring an Agency Corpus Reflecting Diverse Objective Interpretations"
+    },
+    "52394174": {
+      "source_title": "書き手の孤独感を予測できるか?",
+      "title": "Can We Predict a Writer's Loneliness?"
+    },
+    "52394165": {
+      "source_title": "イノベーティブな言語使用は集団的アイデンティティの指標になりうるか?",
+      "title": "Can Innovative Language Use Serve as an Indicator of Collective Identity?"
+    },
+    "55060531": {
+      "source_title": "孤独エピソードデータセットの構築とその応用",
+      "title": "Building a Dataset of Loneliness Episodes and Its Applications"
+    },
+    "55060491": {
+      "source_title": "社員が記述したテキストからの幸福度推定",
+      "title": "Estimating Happiness from Employee-Written Texts"
+    },
+    "51427037": {
+      "source_title": "Well-beingを映し出す言葉を探る工学的アプローチ",
+      "title": "An Engineering Approach to Exploring Language That Reflects Well-Being"
+    },
+    "55060452": {
+      "source_title": "イノベーティブな言語使用に着目した集団的アイデンティティの推定",
+      "title": "Estimating Collective Identity Through Innovative Language Use"
+    },
+    "55060478": {
+      "source_title": "場の状態の共有と個人のウェルビーイング",
+      "title": "Shared Understanding of Team Atmosphere and Individual Well-Being"
+    },
+    "55060295": {
+      "source_title": "対象を考慮した日本語「愚痴」データセットの構築",
+      "title": "Building a Japanese Complaint Dataset with Target Scope Annotations"
+    },
+    "55060089": {
+      "source_title": "AI時代の場のウェルビーイング研究：個人を超える場のダイナミクスを捉える",
+      "title": "Well-Being Research in the Age of AI: Understanding Dynamics Beyond the Individual"
+    },
+    "55060250": {
+      "source_title": "私たちはなぜ、こんなにも「いじわる」なネットミームに惹かれてしまうのか？",
+      "title": "Why Are We So Drawn to Mean-Spirited Internet Memes?"
+    },
+    "55060237": {
+      "source_title": "ビッグデータで社会を読み解く！ 計算社会科学を語り尽くすBAR",
+      "title": "Reading Society Through Big Data: A Bar Conversation on Computational Social Science"
+    }
+  },
+  "replacements": {
+    "伊藤 和浩": "Kazuhiro Ito",
+    "伊藤和浩": "Kazuhiro Ito",
+    "若宮 翔子": "Shoko Wakamiya",
+    "若宮翔子": "Shoko Wakamiya",
+    "荒牧 英治": "Eiji Aramaki",
+    "荒牧英治": "Eiji Aramaki",
+    "林 純子": "Junko Hayashi",
+    "林純子": "Junko Hayashi",
+    "永井 宥之": "Hiroyuki Nagai",
+    "永井宥之": "Hiroyuki Nagai",
+    "矢田 竣太郎": "Shuntaro Yada",
+    "矢田竣太郎": "Shuntaro Yada",
+    "藤川 直也": "Naoya Fujikawa",
+    "藤川直也": "Naoya Fujikawa",
+    "村山 太一": "Taichi Murayama",
+    "村山太一": "Taichi Murayama",
+    "眞鍋 雅恵": "Masae Manabe",
+    "眞鍋雅恵": "Masae Manabe",
+    "渡邉 寧": "Yasushi Watanabe",
+    "渡邉寧": "Yasushi Watanabe",
+    "中山 真孝": "Masataka Nakayama",
+    "中山真孝": "Masataka Nakayama",
+    "内田 由紀子": "Yukiko Uchida",
+    "内田由紀子": "Yukiko Uchida",
+    "第5回計算社会科学会大会（CSSJ2026）": "5th Annual Meeting of the Computational Social Science Society of Japan (CSSJ 2026)",
+    "第4回計算社会科学会大会（CSSJ2025）": "4th Annual Meeting of the Computational Social Science Society of Japan (CSSJ 2025)",
+    "第3回計算社会科学会大会（CSSJ2024）": "3rd Annual Meeting of the Computational Social Science Society of Japan (CSSJ 2024)",
+    "DEIM2026 第18回データ工学と情報マネジメントに関するフォーラム": "18th Forum on Data Engineering and Information Management (DEIM 2026)",
+    "第16回データ工学と情報マネジメントに関するフォーラム（DEIM2024）": "16th Forum on Data Engineering and Information Management (DEIM 2024)",
+    "第15回データ工学と情報マネジメントに関するフォーラム（DEIM2023）": "15th Forum on Data Engineering and Information Management (DEIM 2023)",
+    "言語処理学会第32回年次大会 発表論文集": "Proceedings of the 32nd Annual Meeting of the Association for Natural Language Processing (NLP 2026)",
+    "言語処理学会年次大会発表論文集(Web)": "Annual Meeting of the Association for Natural Language Processing",
+    "人工知能学会全国大会論文集(Web)": "Annual Conference of the Japanese Society for Artificial Intelligence",
+    "一般財団法人 電波技術協会 · 協会報FORN": "Radio Engineering & Electronics Association Bulletin FORN",
+    "日本社会心理学会第67回大会": "67th Annual Meeting of the Japanese Society of Social Psychology",
+    "TOIC NAGOYA／名古屋大学デジタル人文社会科学研究推進センター": "TOIC NAGOYA / Center for Digital Humanities and Social Sciences, Nagoya University",
+    "産学官交流サロン CLUB TOIC": "CLUB TOIC",
+    "学術バーQ": "Academic Bar Q",
+    "パネリスト": "Panelist",
+    "査読有り": "Peer reviewed",
+    "招待有り": "Invited",
+    "筆頭著者": "First author",
+    "責任著者": "Corresponding author",
+    "祖父江智子": "Tomoko Sobue",
+    "祖父江 智子": "Tomoko Sobue",
+    "久田祥平": "Shohei Hisada",
+    "久田翔平": "Shohei Hisada",
+    "久田 祥平": "Shohei Hisada",
+    "久田 翔平": "Shohei Hisada",
+    "金井 雅仁": "Masato Kanai"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 # Display name
-title: 伊藤　和浩
+title: Kazuhiro Ito
 
 # Name pronunciation (optional)
 name_pronunciation: Ito Kazuhiro
@@ -17,11 +17,11 @@ status:
 superuser: true
 
 # Role/position/tagline
-role: 特任研究員
+role: Postdoctoral Researcher
 
 # Organizations/Affiliations to show in About widget
 organizations:
-  - name: 東京大学 大学院工学系研究科
+  - name: Graduate School of Engineering, The University of Tokyo
     url: https://www.t.u-tokyo.ac.jp/
 
 # Short bio (displayed in user profile at end of posts)
@@ -36,8 +36,8 @@ interests:
 # Education to show in About widget
 education:
   courses:
-    - course: 先端科学技術研究科 先端科学技術専攻
-      institution: 奈良先端科学技術大学院大学
+    - course: Graduate School of Science and Technology
+      institution: Nara Institute of Science and Technology
       year: 2023 - 2026
     - course: MEng in Information engineering
       institution: Nara Institute of Science and Technology

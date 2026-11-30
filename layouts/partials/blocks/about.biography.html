@@ -1,40 +1,44 @@
-{{ $data := site.Data.researchmap }}
-<link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130">
-<div class="rm-profile" lang="ja">
-  <div class="rm-profile-grid">
-    <div>
-      <p class="rm-eyebrow">COMPUTATIONAL SOCIAL SCIENCE / NLP</p>
-      <h1>伊藤 和浩</h1>
-      <p class="rm-english-name">Kazuhiro Ito</p>
-      <p class="rm-role">東京大学 大学院工学系研究科<span>特任研究員 · 2026年4月より</span></p>
+<link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130-research">
+<div class="rm-profile rm-research-home" lang="en">
+  <header class="rm-hero">
+    <div class="rm-hero-main">
+      <p class="rm-eyebrow">KAZUHIRO ITO · COMPUTATIONAL SOCIAL SCIENCE</p>
+      <h1>Language, identity,<br>and life in groups.</h1>
+      <p class="rm-lead">I study how language unique to a group relates to its members’ identities, behaviors, and ways of thinking.</p>
+      <p class="rm-intro">Combining natural language processing with social science, I explore shared understanding in teams, expressions of dissatisfaction, and the words that can come to stand for “us”.</p>
+      <a class="rm-text-link" href="#research">Explore my research</a>
+    </div>
+    <aside class="rm-hero-bio" aria-label="About Kazuhiro Ito">
+      <p class="rm-bio-name">Kazuhiro Ito</p>
+      <p>Postdoctoral Researcher<br>Graduate School of Engineering<br>The University of Tokyo</p>
       <div class="rm-profile-links">
-        <a href="{{ $data.source }}">researchmap</a>
+        <a href="https://researchmap.jp/kazuhiro-it?lang=en">researchmap</a>
         <a href="https://orcid.org/0000-0002-4104-4486">ORCID</a>
         <a href="https://github.com/K-Ito-2424">GitHub</a>
       </div>
-      <div class="rm-profile-summary">
-        <h2>Research interests</h2>
-        <p>計算社会科学・自然言語処理・社会心理学</p>
-        <p>ソーシャルメディアや人とAIのコミュニケーションを対象に、言語使用、集団的アイデンティティ、ウェルビーイングを研究しています。</p>
+      <a href="mailto:ito@torilab.net">ito@torilab.net</a>
+    </aside>
+  </header>
+  <section id="research" class="rm-selected-research" aria-labelledby="research-title">
+    <div class="rm-research-heading"><div><p class="rm-eyebrow">RESEARCH INTERESTS</p><h2 id="research-title">Three perspectives on group life</h2></div><a href="{{ "publication/" | relURL }}">All publications</a></div>
+    {{ range site.Data.research_features }}
+    <article id="{{ .id }}" class="rm-research-feature" aria-labelledby="{{ .id }}-title">
+      <figure>
+        <img src="{{ .figure | relURL }}" width="600" height="410" alt="{{ .alt }}" loading="lazy">
+        <figcaption>{{ .caption }}</figcaption>
+      </figure>
+      <div class="rm-feature-copy">
+        <p class="rm-feature-topic">{{ .topic }}</p>
+        <h3 id="{{ .id }}-title">{{ .title }}</h3>
+        <p>{{ .summary }}</p><p>{{ .finding }}</p>
+        <div class="rm-paper-reference"><p>{{ .paper }}</p><p class="rm-paper-venue">{{ .venue }} · {{ .year }}</p></div>
+        <div class="rm-paper-links"><a href="{{ .url }}">Read the paper</a>{{ with .dataset }}<a href="{{ . }}">Explore the dataset</a>{{ end }}</div>
       </div>
-      <a href="{{ "achievements/" | relURL }}">業績・活動の一覧</a>
-    </div>
-    <div class="rm-latest">
-      <h2>Recent publications</h2>
-      {{ range where $data.sections "id" "published_papers" }}
-        <ul class="rm-items">
-          {{ range first 3 .items }}
-            <li class="rm-item"><h3><a href="{{ .url }}">{{ .title }}</a></h3>
-            {{ range .details }}<p class="rm-details">{{ . }}</p>{{ end }}</li>
-          {{ end }}
-        </ul>
-      {{ end }}
-      <p><a href="{{ "publication/" | relURL }}">すべての論文・MISC</a></p>
-    </div>
-  </div>
+    </article>
+    {{ end }}
+  </section>
   <section id="contact" class="rm-contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact</h2>
-    <p><a href="mailto:ito@torilab.net">ito@torilab.net</a></p>
-    <p class="rm-source">所属・連絡先：<a href="{{ $data.source }}">researchmap</a></p>
+    <div><p class="rm-eyebrow">LET’S TALK</p><h2 id="contact-title">Interested in language and groups?</h2><p>I welcome conversations about shared language, collective identity, and social life.</p></div>
+    <a href="mailto:ito@torilab.net">ito@torilab.net</a>
   </section>
 </div>

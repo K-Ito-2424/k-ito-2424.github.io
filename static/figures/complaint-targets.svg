@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" role="img" aria-labelledby="title desc">
+<title id="title">Four scopes of complaint targets</title><desc id="desc">Complaints are categorized as targeting oneself, other people, groups, or non-human situations. Examples are illustrative.</desc>
+<rect width="600" height="410" rx="16" fill="#f0f3fa"/>
+<g font-family="Arial, sans-serif" fill="#243d5c" text-anchor="middle">
+<text x="300" y="49" font-size="26" font-weight="700">What is the complaint about?</text>
+<g fill="#fff" stroke="#c5d0e0" stroke-width="1.5"><rect x="24" y="80" width="264" height="142" rx="12"/><rect x="312" y="80" width="264" height="142" rx="12"/><rect x="24" y="242" width="264" height="142" rx="12"/><rect x="312" y="242" width="264" height="142" rx="12"/></g>
+<g font-size="26" font-weight="700"><text x="156" y="123">Self</text><text x="444" y="123">Other people</text><text x="156" y="285">Groups</text><text x="444" y="285">Non-human</text></g>
+<g font-size="24" fill="#586c86"><text x="156" y="163">“Why do I keep</text><text x="156" y="194">making mistakes?”</text><text x="444" y="163">“My boss keeps</text><text x="444" y="194">adding work.”</text><text x="156" y="325">“That group</text><text x="156" y="356">never listens.”</text><text x="444" y="325">“This rain</text><text x="444" y="356">is frustrating.”</text></g>
+</g></svg>

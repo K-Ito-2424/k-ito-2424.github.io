@@ -20,10 +20,10 @@ from urllib.request import Request, urlopen
 SOURCE = 'https://researchmap.jp/kazuhiro-it'
 API = 'https://api.researchmap.jp/kazuhiro-it'
 SECTIONS = {
-    'published_papers': '論文', 'misc': 'MISC', 'awards': '受賞',
-    'presentations': '講演・口頭発表等', 'research_projects': '研究助成',
-    'social_contribution': '社会貢献活動', 'research_experience': '経歴',
-    'education': '学歴',
+    'published_papers': 'Papers', 'misc': 'MISC', 'awards': 'Awards',
+    'presentations': 'Talks & Presentations', 'research_projects': 'Research Funding',
+    'social_contribution': 'Public Engagement', 'research_experience': 'Experience',
+    'education': 'Education',
 }
 
 
@@ -207,9 +207,9 @@ def fetch_public(url):
 
 
 def local_text(value):
-    """Use researchmap's Japanese display value, falling back to English."""
+    """Prefer researchmap's English value; retain original text if unavailable."""
     if isinstance(value, dict):
-        value = value.get('ja') or value.get('en') or next(iter(value.values()), '')
+        value = value.get('en') or value.get('ja') or next(iter(value.values()), '')
     if isinstance(value, list):
         value = ', '.join(str(v.get('name', '')) for v in value)
     return re.sub(r'\s+', ' ', unescape(str(value or ''))).strip()
@@ -219,11 +219,17 @@ def date_text(value):
     if not value:
         return ''
     if value == '9999':
-        return '現在'
+        return 'Present'
     if not re.fullmatch(r'\d{4}(-\d{2}){0,2}', value):
         raise ValueError('Unexpected source date: ' + value)
     parts = value.split('-')
-    return ''.join(str(int(v)) + unit for v, unit in zip(parts, ['年', '月', '日']))
+    datetime.date(int(parts[0]), int(parts[1]) if len(parts) > 1 else 1,
+                  int(parts[2]) if len(parts) > 2 else 1)
+    months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    if len(parts) == 1:
+        return parts[0]
+    month = months[int(parts[1]) - 1]
+    return f'{month} {int(parts[2])}, {parts[0]}' if len(parts) == 3 else f'{month} {parts[0]}'
 
 
 def api_record(item, key):
@@ -265,16 +271,16 @@ def api_record(item, key):
             item.get('publication_date') or item.get('from_event_date'))]))]
     elif key == 'social_contribution':
         roles = item.get('social_contribution_roles', [])
-        role_names = {'panelist': 'パネリスト'}
+        role_names = {'panelist': 'Panelist'}
         details = [', '.join(role_names.get(role, role) for role in roles),
                    ' '.join(filter(None, [join(['promoter', 'event']),
                    ' - '.join(filter(None, [date_text(item.get('from_event_date')),
                                             date_text(item.get('to_event_date'))]))]))]
     if item.get('referee') is True:
-        labels.append('査読有り')
+        labels.append('Peer reviewed')
     if item.get('invited') is True:
-        labels.append('招待有り')
-    for role, label in [('lead', '筆頭著者'), ('corresponding', '責任著者')]:
+        labels.append('Invited')
+    for role, label in [('lead', 'First author'), ('corresponding', 'Corresponding author')]:
         if role in item.get('published_paper_owner_roles', []):
             labels.append(label)
     return {'id': id, 'title': title, 'authors': authors,

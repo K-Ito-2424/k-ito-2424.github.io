@@ -1,0 +1,5 @@
+{{- $text := . -}}
+{{- range $source, $english := site.Data.english.replacements -}}
+  {{- $text = replace $text $source $english -}}
+{{- end -}}
+{{- return $text -}}

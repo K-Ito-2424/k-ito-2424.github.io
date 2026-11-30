@@ -10,7 +10,7 @@ main:
   - name: Publications
     url: '/publication'
     weight: 50
-  - name: 業績・活動
+  - name: Other Activities
     url: '/achievements/'
     weight: 55
   - name: Contact

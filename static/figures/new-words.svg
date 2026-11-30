@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" role="img" aria-labelledby="title desc">
+<title id="title">New words in human and language model groups</title><desc id="desc">Each discussion group includes one human and four disclosed language model agents. Recruitment waves differ in whether an agent proposes a new word. Collective identity is measured before and after.</desc>
+<rect width="600" height="410" rx="16" fill="#f4f0f8"/>
+<g font-family="Arial, sans-serif" fill="#513b68" text-anchor="middle">
+<text x="300" y="49" font-size="26" font-weight="700">A word of our own?</text>
+<rect x="24" y="78" width="552" height="94" rx="12" fill="#fff"/>
+<g fill="#e6d9ed" stroke="#9273a9" stroke-width="1.5"><circle cx="100" cy="110" r="13"/><circle cx="200" cy="110" r="13"/><circle cx="300" cy="110" r="13"/><circle cx="400" cy="110" r="13"/><circle cx="500" cy="110" r="13"/></g>
+<circle cx="100" cy="110" r="13" fill="#72498b"/>
+<text x="100" y="151" font-size="23">Human</text><text x="350" y="151" font-size="23">4 disclosed LLM agents</text>
+<path d="M300 173v20M156 193h288M156 193v20M444 193v20" fill="none" stroke="#ac98bd" stroke-width="2"/>
+<rect x="24" y="214" width="264" height="91" rx="12" fill="#e7ddee"/><rect x="312" y="214" width="264" height="91" rx="12" fill="#fff"/>
+<g font-size="25"><text x="156" y="251">New word</text><text x="156" y="283">proposed</text><text x="444" y="251">No new word</text><text x="444" y="283">proposed</text></g>
+<text x="300" y="350" font-size="24">Collective identity</text><text x="300" y="382" font-size="24">before and after discussion</text>
+</g></svg>
