@@ -35,10 +35,13 @@
 @media(max-width:760px){.rm-profile-grid{grid-template-columns:1fr;gap:2rem}.rm-profile{padding:0 1rem}.rm-publications{padding:2rem 1rem}.rm-section-nav{gap:.5rem}.rm-item{padding:1.25rem 0}}
 /* Research introduction: generous reading space, paired with conceptual figures. */
 .rm-research-home{max-width:1160px}
-.rm-hero{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(225px,1fr);gap:4rem;padding:1rem 0 4.5rem;border-bottom:1px solid var(--rm-line)}
+.rm-hero{display:grid;grid-template-columns:minmax(0,1fr) 331px;gap:3rem;align-items:center;padding:1rem 0 4.5rem;border-bottom:1px solid var(--rm-line)}
 .rm-research-home .rm-hero h1{font-size:clamp(2.4rem,5.6vw,4.5rem);line-height:1.08;letter-spacing:-.045em;margin:1.25rem 0 1.75rem;font-weight:600}
 .rm-lead{font-size:1.3rem;line-height:1.7;max-width:42rem}
 .rm-intro{max-width:40rem;color:var(--rm-muted);margin-bottom:1.5rem}
+.rm-profile-position{font-size:1rem;line-height:1.7;color:var(--rm-muted);margin:0 0 1.75rem}
+.rm-profile-photo{margin:0;width:100%;max-width:331px;justify-self:end}
+.rm-profile-photo img{display:block;width:100%;height:auto;border-radius:16px}
 .rm-hero-bio{border-left:1px solid var(--rm-line);padding-left:2rem;margin-top:1rem;font-size:.95rem;color:var(--rm-muted)}
 .rm-bio-name{font-weight:600;font-size:1.35rem;color:var(--rm-accent);margin-bottom:1rem}
 .rm-hero-bio .rm-profile-links{gap:.7rem;font-size:.9rem;margin:1.5rem 0 1rem}
@@ -66,3 +69,4 @@
 .rm-original p{margin:.5rem 0;font-size:.9rem}
 @media(max-width:900px){.rm-hero{grid-template-columns:1fr;gap:1.75rem;padding-bottom:2.5rem}.rm-hero-bio{border-left:0;border-top:1px solid var(--rm-line);padding:1.5rem 0 0;margin:0}.rm-hero-bio .rm-profile-links{margin:1rem 0}.rm-research-feature{gap:2rem}.rm-research-heading{align-items:start}}
 @media(max-width:680px){.rm-research-feature{grid-template-columns:1fr;padding:2.5rem 0;gap:1.5rem}.rm-research-feature:nth-of-type(even) figure{order:0}.rm-research-heading,.rm-research-home .rm-contact{display:block}.rm-research-heading>a{display:inline-block;margin-top:1rem}.rm-lead{font-size:1.15rem}.rm-research-home .rm-contact{padding-top:0}.rm-research-home .rm-hero h1{font-size:2.7rem}.rm-eyebrow{letter-spacing:.08em}}
+@media(max-width:900px){.rm-profile-photo{order:-1;max-width:240px;justify-self:start}.rm-research-home .rm-hero h1{margin-top:.75rem}.rm-hero-main>.rm-profile-links{margin:1.25rem 0}}
