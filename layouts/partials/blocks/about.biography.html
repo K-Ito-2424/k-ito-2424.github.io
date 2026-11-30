@@ -1,1 +1,40 @@
-{{/* compatibility shim: do nothing to avoid recursion */}}
+{{ $data := site.Data.researchmap }}
+<link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130">
+<div class="rm-profile" lang="ja">
+  <div class="rm-profile-grid">
+    <div>
+      <p class="rm-eyebrow">COMPUTATIONAL SOCIAL SCIENCE / NLP</p>
+      <h1>伊藤 和浩</h1>
+      <p class="rm-english-name">Kazuhiro Ito</p>
+      <p class="rm-role">東京大学 大学院工学系研究科<span>特任研究員 · 2026年4月より</span></p>
+      <div class="rm-profile-links">
+        <a href="{{ $data.source }}">researchmap</a>
+        <a href="https://orcid.org/0000-0002-4104-4486">ORCID</a>
+        <a href="https://github.com/K-Ito-2424">GitHub</a>
+      </div>
+      <div class="rm-profile-summary">
+        <h2>Research interests</h2>
+        <p>計算社会科学・自然言語処理・社会心理学</p>
+        <p>ソーシャルメディアや人とAIのコミュニケーションを対象に、言語使用、集団的アイデンティティ、ウェルビーイングを研究しています。</p>
+      </div>
+      <a href="{{ "achievements/" | relURL }}">業績・活動の一覧</a>
+    </div>
+    <div class="rm-latest">
+      <h2>Recent publications</h2>
+      {{ range where $data.sections "id" "published_papers" }}
+        <ul class="rm-items">
+          {{ range first 3 .items }}
+            <li class="rm-item"><h3><a href="{{ .url }}">{{ .title }}</a></h3>
+            {{ range .details }}<p class="rm-details">{{ . }}</p>{{ end }}</li>
+          {{ end }}
+        </ul>
+      {{ end }}
+      <p><a href="{{ "publication/" | relURL }}">すべての論文・MISC</a></p>
+    </div>
+  </div>
+  <section id="contact" class="rm-contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p><a href="mailto:ito@torilab.net">ito@torilab.net</a></p>
+    <p class="rm-source">所属・連絡先：<a href="{{ $data.source }}">researchmap</a>（{{ $data.retrieved_on }} 確認）</p>
+  </section>
+</div>

@@ -17,12 +17,12 @@ status:
 superuser: true
 
 # Role/position/tagline
-role: PhD candidate
+role: 特任研究員
 
 # Organizations/Affiliations to show in About widget
 organizations:
-  - name: NARA Institute of Science and Technology
-    url: https://sociocom.naist.jp/
+  - name: 東京大学 大学院工学系研究科
+    url: https://www.t.u-tokyo.ac.jp/
 
 # Short bio (displayed in user profile at end of posts)
 bio: My research interests include computational social science and natural language processing.
@@ -36,6 +36,9 @@ interests:
 # Education to show in About widget
 education:
   courses:
+    - course: 先端科学技術研究科 先端科学技術専攻
+      institution: 奈良先端科学技術大学院大学
+      year: 2023 - 2026
     - course: MEng in Information engineering
       institution: Nara Institute of Science and Technology
       year: 2021 - 2023
@@ -81,7 +84,13 @@ skills:
 social:
   - icon: envelope
     icon_pack: fas
-    link: '/#contact'
+    link: 'mailto:ito@torilab.net'
+  - icon: orcid
+    icon_pack: ai
+    link: https://orcid.org/0000-0002-4104-4486
+  - icon: address-card
+    icon_pack: fas
+    link: https://researchmap.jp/kazuhiro-it
   - icon: twitter
     icon_pack: fab
     link: https://twitter.com/KazuhiroIto5
@@ -95,5 +104,5 @@ social:
 # Highlight the author in author lists? (true/false)
 highlight_name: true
 ---
-I am a PhD candidate at NARA Institute of Science and Technology in Japan.
+I am a project researcher at the Graduate School of Engineering, the University of Tokyo (since April 2026).
 {style="text-align: justify;"}

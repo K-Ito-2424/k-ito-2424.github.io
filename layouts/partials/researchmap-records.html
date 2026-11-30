@@ -1,0 +1,31 @@
+{{ $data := site.Data.researchmap }}
+{{ $scope := .scope | default "all" }}
+<link rel="stylesheet" href="{{ "css/researchmap.css" | relURL }}?v=20261130">
+<div class="rm-records" lang="ja">
+  <p class="rm-source"><a href="{{ $data.source }}">researchmap</a> の公開情報に基づく業績一覧。確認日：{{ $data.retrieved_on }}。</p>
+  <nav class="rm-section-nav" aria-label="業績の分類">
+    {{ range $data.sections }}
+      {{ if or (eq $scope "all") (and (eq $scope "publications") (in (slice "published_papers" "misc") .id)) }}
+        <a href="#{{ .id }}">{{ .title }} <span>{{ .count }}</span></a>
+      {{ end }}
+    {{ end }}
+  </nav>
+  {{ range $data.sections }}
+    {{ if or (eq $scope "all") (and (eq $scope "publications") (in (slice "published_papers" "misc") .id)) }}
+      <section id="{{ .id }}" class="rm-section" aria-labelledby="title-{{ .id }}">
+        <h2 id="title-{{ .id }}">{{ .title }} <span class="rm-count">{{ .count }}</span></h2>
+        <ul class="rm-items">
+          {{ range .items }}
+            <li class="rm-item">
+              <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+              {{ with .authors }}<p class="rm-authors">{{ . }}</p>{{ end }}
+              {{ range .details }}<p class="rm-details">{{ . }}</p>{{ end }}
+              {{ with .labels }}<div class="rm-labels">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  {{ end }}
+  <p class="rm-source">表記・分類は researchmap に準拠しています。最新情報・詳細は各項目のリンク先をご覧ください。</p>
+</div>

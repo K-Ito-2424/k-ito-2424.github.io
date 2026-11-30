@@ -1,0 +1,552 @@
+{
+  "source": "https://researchmap.jp/kazuhiro-it",
+  "retrieved_on": "2026-11-30",
+  "sections": [
+    {
+      "id": "published_papers",
+      "title": "論文",
+      "count": 11,
+      "items": [
+        {
+          "id": "55487513",
+          "title": "Proposed new words and collective identity in human and language model agent groups",
+          "authors": "Kazuhiro Ito, Hiroyuki Nagai, Shoko Wakamiya, Eiji Aramaki",
+          "details": [
+            "Scientific Reports 2026年11月16日"
+          ],
+          "labels": [
+            "査読有り",
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/55487513"
+        },
+        {
+          "id": "54750821",
+          "title": "Estimating Longitudinal Changes in Workday Happiness From Daily Report Texts Among Employees: Retrospective Feasibility Study",
+          "authors": "Junko Hayashi, Kazuhiro Ito, Masae Manabe, Yasushi Watanabe, Masataka Nakayama, Yukiko Uchida, Shoko Wakamiya, Eiji Aramaki",
+          "details": [
+            "JMIR Formative Research 2026年8月25日"
+          ],
+          "labels": [
+            "査読有り"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/54750821"
+        },
+        {
+          "id": "55060029",
+          "title": "NAIST LIFE STORY: A Seven-Year Crowdsourced Dataset of Japanese Emotion-related Episodes",
+          "authors": "Kazuhiro Ito, Junko Hayashi, Hiroyuki Nagai, Shoko Wakamiya, Eiji ARAMAKI",
+          "details": [
+            "Proceedings of the Language Resources and Evaluation Conference 6573-6584 2026年5月"
+          ],
+          "labels": [
+            "査読有り",
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/55060029"
+        },
+        {
+          "id": "55060014",
+          "title": "Single-Agent Generation Surpasses Multi-Agent Systems in Semantic Diversity",
+          "authors": "Cui Encheng, Shaowen Peng, Kazuhiro Ito, XU Jinsha, Hisada Shohei, Shoko Wakamiya, Eiji Aramaki",
+          "details": [
+            "Findings of the Association for Computational Linguistics: ACL 2026 37993-38008 2026年"
+          ],
+          "labels": [
+            "査読有り"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/55060014"
+        },
+        {
+          "id": "51962053",
+          "title": "Social harmony at work: A sharedness index linking team atmosphere to individual well-being in a Japanese company",
+          "authors": "Kazuhiro Ito, Shoko Wakamiya, Masae Manabe, Yasushi Watanabe, Masataka Nakayama, Yukiko Uchida, Eiji Aramaki",
+          "details": [
+            "PLOS One 2025年12月29日"
+          ],
+          "labels": [
+            "査読有り",
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/51962053"
+        },
+        {
+          "id": "51422554",
+          "title": "Loneliness Episodes: A Japanese Dataset for Loneliness Detection and Analysis",
+          "authors": "Naoya Fujikawa, Nguyen Toan, Kazuhiro Ito, Shoko Wakamiya, Eiji Aramaki",
+          "details": [
+            "Proceedings of the 14th Workshop on Computational Approaches to Subjectivity, Sentiment, & Social Media Analysis 280-293 2024年8月"
+          ],
+          "labels": [
+            "査読有り"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/51422554"
+        },
+        {
+          "id": "51422550",
+          "title": "Estimation of Happiness Changes through Longitudinal Analysis of Employees’ Texts",
+          "authors": "Junko Hayashi, Kazuhiro Ito, Masae Manabe, Yasushi Watanabe, Masataka Nakayama, Yukiko Uchida, Shoko Wakamiya, Eiji Aramaki",
+          "details": [
+            "Proceedings of the 14th Workshop on Computational Approaches to Subjectivity, Sentiment, & Social Media Analysis 294-304 2024年8月"
+          ],
+          "labels": [
+            "査読有り"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/51422550"
+        },
+        {
+          "id": "51422544",
+          "title": "Engineering Approach to Explore Language Reflecting Well-Being",
+          "authors": "Kazuhiro Ito, Junko Hayashi, Shoko Wakamiya, Masae Manabe, Yasushi Watanabe, Masataka Nakayama, Yukiko Uchida, Eiji Aramaki",
+          "details": [
+            "Proceedings of the AAAI Symposium Series 3(1) 362-364 2024年5月20日"
+          ],
+          "labels": [
+            "招待有り",
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/51422544"
+        },
+        {
+          "id": "51422526",
+          "title": "Mood Sharedness: Well-being indicator on the team status, rather than individual factors",
+          "authors": "Kazuhiro Ito, Shoko Wakamiya, Masae Manabe, Yasushi Watanabe, Masataka Nakayama, Yukiko Uchida, Eiji Aramaki",
+          "details": [
+            "2023年12月7日"
+          ],
+          "labels": [
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/51422526"
+        },
+        {
+          "id": "51422530",
+          "title": "Complaints with Target Scope Identification on Social Media",
+          "authors": "Kazuhiro Ito, Taichi Murayama, Shuntaro Yada, Shoko Wakamiya, Eiji Aramaki",
+          "details": [
+            "Informatica 47(3) 2023年8月29日"
+          ],
+          "labels": [
+            "査読有り",
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/51422530"
+        },
+        {
+          "id": "51422531",
+          "title": "Identifying A Target Scope of Complaints on Social Media",
+          "authors": "Kazuhiro Ito, Taichi Murayama, Shuntaro Yada, Shoko Wakamiya, Eiji Aramaki",
+          "details": [
+            "The 11th International Symposium on Information and Communication Technology 111-118 2022年12月"
+          ],
+          "labels": [
+            "査読有り",
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/published_papers/51422531"
+        }
+      ]
+    },
+    {
+      "id": "misc",
+      "title": "MISC",
+      "count": 15,
+      "items": [
+        {
+          "id": "55060539",
+          "title": "利用目的および利用行動を考慮したソーシャルメディア断ちの幸福感への影響の解析",
+          "authors": "祖父江智子, 林純子, 伊藤和浩, 久田翔平, 若宮翔子, 荒牧英治",
+          "details": [
+            "DEIM2026 第18回データ工学と情報マネジメントに関するフォーラム 2026年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060539"
+        },
+        {
+          "id": "55060428",
+          "title": "人間はLLMエージェントの話し方をまねるか？",
+          "authors": "伊藤和浩, 林純子, 永井宥之, 若宮翔子, 荒牧英治",
+          "details": [
+            "第5回計算社会科学会大会（CSSJ2026） 2026年3月"
+          ],
+          "labels": [
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060428"
+        },
+        {
+          "id": "55060280",
+          "title": "ココロトーン：造語がチームを結びつける",
+          "authors": "伊藤 和浩, 永井 宥之, 若宮 翔子, 荒牧 英治",
+          "details": [
+            "言語処理学会第32回年次大会 発表論文集 2026年3月"
+          ],
+          "labels": [
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060280"
+        },
+        {
+          "id": "55060294",
+          "title": "単一エージェントとマルチエージェントの生成多様性の評価",
+          "authors": "CUI Encheng, PENG Shaowen, 伊藤和浩, XU Jinsha, 久田祥平, 若宮翔子, 荒牧英治",
+          "details": [
+            "言語処理学会年次大会発表論文集(Web) 32nd 2026年"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060294"
+        },
+        {
+          "id": "55060439",
+          "title": "Well-being, Smart, and AI: アカデミックバズワードの分析と予測",
+          "authors": "伊藤和浩, 林純子, 永井宥之, 若宮翔子, 荒牧英治",
+          "details": [
+            "第4回計算社会科学会大会（CSSJ2025） 2025年2月"
+          ],
+          "labels": [
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060439"
+        },
+        {
+          "id": "52685826",
+          "title": "ソーシャルメディア利用が幸福感に及ぼす影響の調査",
+          "authors": "祖父江智子, 林純子, 伊藤和浩, 若宮翔子, 荒牧英治",
+          "details": [
+            "人工知能学会全国大会論文集(Web) 39th 2025年"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/52685826"
+        },
+        {
+          "id": "52394176",
+          "title": "多様な客観的解釈を反映した主体性コーパス構築と予備的分析",
+          "authors": "林純子, 伊藤和浩, 永井宥之, 矢田竣太郎, 矢田竣太郎, 若宮翔子, 荒牧英治",
+          "details": [
+            "言語処理学会年次大会発表論文集(Web) 31st 2025年"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/52394176"
+        },
+        {
+          "id": "52394174",
+          "title": "書き手の孤独感を予測できるか?",
+          "authors": "藤川直也, 伊藤和浩, 若宮翔子, 荒牧英治",
+          "details": [
+            "言語処理学会年次大会発表論文集(Web) 31st 2025年"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/52394174"
+        },
+        {
+          "id": "52394165",
+          "title": "イノベーティブな言語使用は集団的アイデンティティの指標になりうるか?",
+          "authors": "伊藤和浩, 矢田竣太郎, 矢田竣太郎, 若宮翔子, 荒牧英治",
+          "details": [
+            "言語処理学会年次大会発表論文集(Web) 31st 2025年"
+          ],
+          "labels": [
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/52394165"
+        },
+        {
+          "id": "55060531",
+          "title": "孤独エピソードデータセットの構築とその応用",
+          "authors": "藤川直也, NGUYEN, Quang Toan, 伊藤和浩, 若宮翔子, 荒牧英治",
+          "details": [
+            "第16回データ工学と情報マネジメントに関するフォーラム（DEIM2024） 2024年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060531"
+        },
+        {
+          "id": "55060491",
+          "title": "社員が記述したテキストからの幸福度推定",
+          "authors": "林純子, 伊藤和浩, 眞鍋雅恵, 渡邉寧, 中山真孝, 内田由紀子, 若宮翔子, 荒牧英治",
+          "details": [
+            "第16回データ工学と情報マネジメントに関するフォーラム（DEIM2024） 2024年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060491"
+        },
+        {
+          "id": "51427037",
+          "title": "Well-beingを映し出す言葉を探る工学的アプローチ",
+          "authors": "伊藤 和浩, 林 純子, 若宮 翔子, 荒牧 英治",
+          "details": [
+            "一般財団法人 電波技術協会 · 協会報FORN (357) 2024年3月"
+          ],
+          "labels": [
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/51427037"
+        },
+        {
+          "id": "55060452",
+          "title": "イノベーティブな言語使用に着目した集団的アイデンティティの推定",
+          "authors": "伊藤和浩, 矢田竣太郎, 若宮翔子, 荒牧英治",
+          "details": [
+            "第3回計算社会科学会大会（CSSJ2024） 2024年2月"
+          ],
+          "labels": [
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060452"
+        },
+        {
+          "id": "55060478",
+          "title": "場の状態の共有と個人のウェルビーイング",
+          "authors": "伊藤和浩, 若宮翔子, 眞鍋雅恵, 渡邉寧, 中山真孝, 内田由紀子, 荒牧英治",
+          "details": [
+            "第15回データ工学と情報マネジメントに関するフォーラム（DEIM2023） 2023年3月"
+          ],
+          "labels": [
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060478"
+        },
+        {
+          "id": "55060295",
+          "title": "対象を考慮した日本語「愚痴」データセットの構築",
+          "authors": "伊藤和浩, 村山太一, 矢田竣太郎, 若宮翔子, 荒牧英治",
+          "details": [
+            "言語処理学会年次大会発表論文集(Web) 28th 2022年"
+          ],
+          "labels": [
+            "筆頭著者"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/misc/55060295"
+        }
+      ]
+    },
+    {
+      "id": "awards",
+      "title": "受賞",
+      "count": 9,
+      "items": [
+        {
+          "id": "55060333",
+          "title": "第21回言語処理若手シンポジウム（YANS2026） 朝日新聞社（メディア研究開発センター）賞, 選挙情報空間におけるクリックベイト的表現の効果：2025年参院選YouTube動画の傾向スコアマッチング分析, 朝日新聞社（メディア研究開発センター）",
+          "authors": "中村 響, 伊藤 和浩, 太田 光紀, 鳥海 不二夫",
+          "details": [
+            "2026年8月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/awards/55060333"
+        },
+        {
+          "id": "55059987",
+          "title": "優秀発表賞, 談話行為がアノテーションされた人間-AI 対話コーパスの構築, 言語資源ワークショップ2026",
+          "authors": "永井宥之, 伊藤和浩, 白石暖哉, 山崎由佳, 若宮翔子, 荒牧英治",
+          "details": [
+            "2026年8月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/awards/55059987"
+        },
+        {
+          "id": "53534780",
+          "title": "委員特別賞, 単一エージェントとマルチエージェントの生成多様性の評価, 言語処理学会第32回年次大会 (NLP2026)",
+          "authors": "Encheng Cui, Shaowen Peng, 伊藤 和浩, Jinsha Xu, 久田 祥平, 若宮 翔子, 荒牧 英治",
+          "details": [
+            "2026年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/awards/53534780"
+        },
+        {
+          "id": "53534771",
+          "title": "委員特別賞, ココロトーン：造語がチームを結びつける, 言語処理学会第32回年次大会 (NLP2026)",
+          "authors": "伊藤和浩, 永井宥之, 若宮翔子, 荒牧英治",
+          "details": [
+            "2026年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/awards/53534771"
+        },
+        {
+          "id": "53534719",
+          "title": "学生プレゼンテーション賞, 利用目的および利用行動を考慮したソーシャルメディア断ちの幸福感への影響の解析, 日本データベース学会（第15回データ工学と情報マネジメントに関するフォーラム）",
+          "authors": "祖父江 智子, 林 純子, 伊藤 和浩, 久田 翔平, 若宮 翔子, 荒牧 英治",
+          "details": [
+            "2026年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/awards/53534719"
+        },
+        {
+          "id": "53534757",
+          "title": "委員特別賞, 書き手の孤独感を予測できるか？, 言語処理学会第31回年次大会 (NLP2025)",
+          "authors": "藤川 直也, 伊藤 和浩, 若宮 翔子, 荒牧 英治",
+          "details": [
+            "2025年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/awards/53534757"
+        },
+        {
+          "id": "53534867",
+          "title": "Best paper (Special Track), 14th Workshop on Computational Approaches to Subjectivity, Sentiment & Social Media Analysis (WASSA2024)",
+          "authors": "Naoya Fujikawa, Quang Toan Nguyen, Kazuhiro Ito, Shoko Wakamiya, Eiji Aramaki",
+          "details": [
+            "2024年8月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/awards/53534867"
+        },
+        {
+          "id": "51434222",
+          "title": "学生プレゼンテーション賞, 社員が記述したテキストからの幸福度推定, 日本データベース学会（第13回データ工学と情報マネジメントに関するフォーラム）",
+          "authors": "林 純子、伊藤 和浩、眞鍋 雅恵、渡邉 寧、中山 真孝、内田由紀子、若宮 翔子、荒牧 英治",
+          "details": [
+            "2024年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/awards/51434222"
+        },
+        {
+          "id": "51434210",
+          "title": "学生プレゼンテーション賞, 場の状態の共有と個人のウェルビーイング, 日本データベース学会（第13回データ工学と情報マネジメントに関するフォーラム）",
+          "authors": "伊藤 和浩, 若宮 翔子, 眞鍋 雅恵, 渡邉 寧, 中山 真孝, 内田 由紀子, 荒牧 英治",
+          "details": [
+            "2023年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/awards/51434210"
+        }
+      ]
+    },
+    {
+      "id": "presentations",
+      "title": "講演・口頭発表等",
+      "count": 2,
+      "items": [
+        {
+          "id": "55060089",
+          "title": "AI時代の場のウェルビーイング研究：個人を超える場のダイナミクスを捉える",
+          "authors": "内田 由紀子, 中山 真孝, 金井 雅仁, 伊藤 和浩",
+          "details": [
+            "日本社会心理学会第67回大会 2026年9月13日"
+          ],
+          "labels": [
+            "招待有り"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/presentations/55060089"
+        },
+        {
+          "id": "51426038",
+          "title": "Estimating collective identity focusing on linguistic innovation",
+          "authors": "伊藤和浩",
+          "details": [
+            "2025年1月7日"
+          ],
+          "labels": [
+            "招待有り"
+          ],
+          "url": "https://researchmap.jp/kazuhiro-it/presentations/51426038"
+        }
+      ]
+    },
+    {
+      "id": "research_projects",
+      "title": "研究助成",
+      "count": 1,
+      "items": [
+        {
+          "id": "51434333",
+          "title": "JST SPRING",
+          "authors": "",
+          "details": [
+            "科学技術振興機構 次世代研究者挑戦的研究プログラム 2025年4月 - 2026年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/research_projects/51434333"
+        }
+      ]
+    },
+    {
+      "id": "social_contribution",
+      "title": "社会貢献活動",
+      "count": 2,
+      "items": [
+        {
+          "id": "55060250",
+          "title": "私たちはなぜ、こんなにも「いじわる」なネットミームに惹かれてしまうのか？",
+          "authors": "",
+          "details": [
+            "パネリスト",
+            "TOIC NAGOYA／名古屋大学デジタル人文社会科学研究推進センター 産学官交流サロン CLUB TOIC 2026年9月25日 - 2026年9月25日"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/social_contribution/55060250"
+        },
+        {
+          "id": "55060237",
+          "title": "ビッグデータで社会を読み解く！ 計算社会科学を語り尽くすBAR",
+          "authors": "",
+          "details": [
+            "パネリスト",
+            "学術バーQ 2026年6月17日 - 2026年6月17日"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/social_contribution/55060237"
+        }
+      ]
+    },
+    {
+      "id": "research_experience",
+      "title": "経歴",
+      "count": 1,
+      "items": [
+        {
+          "id": "53848386",
+          "title": "東京大学, 大学院工学系研究科, 特任研究員",
+          "authors": "",
+          "details": [
+            "2026年4月 - 現在"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/research_experience/53848386"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "title": "学歴",
+      "count": 3,
+      "items": [
+        {
+          "id": "51422515",
+          "title": "奈良先端科学技術大学院大学, 先端科学技術研究科, 先端科学技術専攻",
+          "authors": "",
+          "details": [
+            "2023年4月 - 2026年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/education/51422515"
+        },
+        {
+          "id": "51422510",
+          "title": "奈良先端科学技術大学院大学, 先端科学技術研究科, 先端科学技術専攻",
+          "authors": "",
+          "details": [
+            "2021年4月 - 2023年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/education/51422510"
+        },
+        {
+          "id": "51422500",
+          "title": "早稲田大学, 文化構想学部, 文化構想学科",
+          "authors": "",
+          "details": [
+            "2011年4月 - 2015年3月"
+          ],
+          "labels": [],
+          "url": "https://researchmap.jp/kazuhiro-it/education/51422500"
+        }
+      ]
+    }
+  ]
+}
