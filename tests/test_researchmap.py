@@ -36,6 +36,59 @@ def portal(papers=None, count=1):
 
 
 class ResearchmapTests(unittest.TestCase):
+    def api_payload(self, items=None, count=None):
+        items = items or []
+        return {'rm:user_id': 'R000067095', 'permalink': 'kazuhiro-it', '@graph': [
+            {'@type': key, 'total_items': (len(items) if count is None else count)
+             if key == 'published_papers' else 0,
+             'items': items if key == 'published_papers' else []}
+            for key in rm.SECTIONS]}
+
+    def api_paper(self, id='1'):
+        return {'rm:id': id, '@id': f'{rm.API}/published_papers/{id}',
+                'display': 'disclosed', 'paper_title': {'en': 'A paper'},
+                'authors': {'en': [{'name': 'Kazuhiro Ito'}]},
+                'publication_name': {'en': 'A Journal'}, 'publication_date': '2026-11',
+                'referee': True, 'published_paper_owner_roles': ['lead']}
+
+    def test_public_api_matches_display_format_and_date_precision(self):
+        data = rm.read_api(self.api_payload([self.api_paper()]), '2026-11-30')
+        paper = data['sections'][0]['items'][0]
+        self.assertEqual(paper['title'], 'A paper')
+        self.assertEqual(paper['authors'], 'Kazuhiro Ito')
+        self.assertEqual(paper['details'], ['A Journal 2026年11月'])
+        self.assertEqual(paper['labels'], ['査読有り', '筆頭著者'])
+        self.assertEqual(rm.date_text('2026'), '2026年')
+        self.assertEqual(rm.date_text('9999'), '現在')
+
+    def test_api_follows_pagination(self):
+        urls = []
+        def fetch(url):
+            urls.append(url)
+            return json.dumps({'@type': 'published_papers', 'total_items': 2,
+                               'items': [self.api_paper('2')]})
+        data = rm.read_api(self.api_payload([self.api_paper()], count=2), '2026-11-30', fetch)
+        self.assertEqual(data['sections'][0]['count'], 2)
+        self.assertEqual(urls, [rm.API + '/published_papers?start=2&limit=100'])
+
+    def test_api_rejects_private_wrong_user_and_duplicates(self):
+        private = self.api_paper(); private['display'] = 'researchers_only'
+        wrong = self.api_payload(); wrong['rm:user_id'] = 'another-user'
+        cases = [self.api_payload([private]), wrong,
+                 self.api_payload([self.api_paper(), self.api_paper()])]
+        for payload in cases:
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                rm.read_api(payload, '2026-11-30')
+
+    def test_api_rejects_incomplete_or_changed_pages(self):
+        for page in [
+            {'@type': 'published_papers', 'total_items': 3, 'items': [self.api_paper('2')]},
+            {'@type': 'published_papers', 'total_items': 2, 'items': []},
+        ]:
+            with self.subTest(page=page), self.assertRaises(ValueError):
+                rm.read_api(self.api_payload([self.api_paper()], count=2), '2026-11-30',
+                            lambda _: json.dumps(page))
+
     def test_preserves_author_date_and_review_flag(self):
         data = rm.read_portal(portal(), '2026-11-30')
         paper = data['sections'][0]['items'][0]

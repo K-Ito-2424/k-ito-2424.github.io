@@ -18,6 +18,7 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 SOURCE = 'https://researchmap.jp/kazuhiro-it'
+API = 'https://api.researchmap.jp/kazuhiro-it'
 SECTIONS = {
     'published_papers': '論文', 'misc': 'MISC', 'awards': '受賞',
     'presentations': '講演・口頭発表等', 'research_projects': '研究助成',
@@ -182,25 +183,132 @@ def read_category(key, expected, fetch):
 
 
 def fetch_public(url):
-    """Read public HTML without credentials, with bounded retries and timeout."""
-    if not url.startswith(SOURCE):
+    """Read the official public API or HTML, without credentials."""
+    is_api = url == API or url.startswith(API + '/')
+    if not is_api and not (url == SOURCE or url.startswith(SOURCE + '/')):
         raise ValueError('Unexpected source URL')
     for attempt in range(3):
         try:
             request = Request(url, headers={
                 'User-Agent': 'KazuhiroItoWebsiteSync/1.0 (+https://k-ito-2424.github.io/)',
-                'Accept': 'text/html',
+                'Accept': 'application/json' if is_api else 'text/html',
             })
             with urlopen(request, timeout=30) as response:
-                if not response.url.startswith(SOURCE):
+                if not response.url.startswith(API if is_api else SOURCE):
                     raise ValueError('Unexpected source redirect')
-                if 'text/html' not in response.headers.get('Content-Type', ''):
-                    raise ValueError('Expected public HTML')
+                expected_type = 'json' if is_api else 'text/html'
+                if expected_type not in response.headers.get('Content-Type', ''):
+                    raise ValueError('Unexpected source content type')
                 return response.read().decode('utf-8')
         except (HTTPError, URLError, TimeoutError):
             if attempt == 2:
                 raise
             time.sleep(2 ** attempt)
+
+
+def local_text(value):
+    """Use researchmap's Japanese display value, falling back to English."""
+    if isinstance(value, dict):
+        value = value.get('ja') or value.get('en') or next(iter(value.values()), '')
+    if isinstance(value, list):
+        value = ', '.join(str(v.get('name', '')) for v in value)
+    return re.sub(r'\s+', ' ', unescape(str(value or ''))).strip()
+
+
+def date_text(value):
+    if not value:
+        return ''
+    if value == '9999':
+        return '現在'
+    if not re.fullmatch(r'\d{4}(-\d{2}){0,2}', value):
+        raise ValueError('Unexpected source date: ' + value)
+    parts = value.split('-')
+    return ''.join(str(int(v)) + unit for v, unit in zip(parts, ['年', '月', '日']))
+
+
+def api_record(item, key):
+    if item.get('display') != 'disclosed':
+        raise ValueError('Non-public API record received')
+    id = str(item.get('rm:id', ''))
+    if not id.isdigit() or item.get('@id') != f'{API}/{key}/{id}':
+        raise ValueError('Unexpected API record identity')
+    text = lambda field: local_text(item.get(field))
+    join = lambda fields, sep=' ': sep.join(filter(None, (text(f) for f in fields)))
+    title_fields = {
+        'published_papers': ['paper_title'], 'misc': ['paper_title'],
+        'awards': ['award_name', 'award_title', 'association'],
+        'presentations': ['presentation_title'],
+        'research_projects': ['research_project_title'],
+        'social_contribution': ['social_contribution_title'],
+        'research_experience': ['affiliation', 'section', 'job'],
+        'education': ['affiliation', 'department', 'course'],
+    }
+    title = join(title_fields[key], ', ')
+    if not title:
+        raise ValueError(f'{key}/{id}: missing title')
+    authors = text({'awards': 'winners', 'presentations': 'presenters'}.get(key, 'authors'))
+    labels, details = [], []
+    if key in {'published_papers', 'misc'}:
+        volume = text('volume') + (f'({text("number")})' if text('number') else '')
+        pages = '-'.join(filter(None, [text('starting_page'), text('ending_page')]))
+        details = [' '.join(filter(None, [text('publication_name'), volume, pages,
+                                        date_text(item.get('publication_date'))]))]
+    elif key == 'awards':
+        details = [date_text(item.get('award_date'))]
+    elif key in {'education', 'research_experience', 'research_projects'}:
+        period = ' - '.join(filter(None, [date_text(item.get('from_date')),
+                                         date_text(item.get('to_date'))]))
+        details = [' '.join(filter(None, [join(['offer_organization', 'system_name'])
+                                          if key == 'research_projects' else '', period]))]
+    elif key == 'presentations':
+        details = [' '.join(filter(None, [text('event'), date_text(
+            item.get('publication_date') or item.get('from_event_date'))]))]
+    elif key == 'social_contribution':
+        roles = item.get('social_contribution_roles', [])
+        role_names = {'panelist': 'パネリスト'}
+        details = [', '.join(role_names.get(role, role) for role in roles),
+                   ' '.join(filter(None, [join(['promoter', 'event']),
+                   ' - '.join(filter(None, [date_text(item.get('from_event_date')),
+                                            date_text(item.get('to_event_date'))]))]))]
+    if item.get('referee') is True:
+        labels.append('査読有り')
+    if item.get('invited') is True:
+        labels.append('招待有り')
+    for role, label in [('lead', '筆頭著者'), ('corresponding', '責任著者')]:
+        if role in item.get('published_paper_owner_roles', []):
+            labels.append(label)
+    return {'id': id, 'title': title, 'authors': authors,
+            'details': list(filter(None, details)), 'labels': labels,
+            'url': f'{SOURCE}/{key}/{id}'}
+
+
+def read_api(payload, date, fetch=fetch_public):
+    """Import public JSON-LD and verify totals across API pagination."""
+    if payload.get('rm:user_id') != 'R000067095' or payload.get('permalink') != 'kazuhiro-it':
+        raise ValueError('Unexpected API researcher')
+    graph = payload.get('@graph')
+    if not isinstance(graph, list) or not graph:
+        raise ValueError('Missing API achievement graph')
+    groups = {g['@type']: g for g in graph}
+    sections = []
+    for key, label in SECTIONS.items():
+        group = groups.get(key)
+        if group is None:
+            group = json.loads(fetch(f'{API}/{key}?start=1&limit=100'))
+        if group.get('@type') != key or not isinstance(group.get('total_items'), int):
+            raise ValueError('Unexpected API category: ' + key)
+        expected = group['total_items']
+        items = list(group.get('items', []))
+        while len(items) < expected:
+            page = json.loads(fetch(f'{API}/{key}?start={len(items) + 1}&limit=100'))
+            if page.get('@type') != key or page.get('total_items') != expected or not page.get('items'):
+                raise ValueError(f'{key}: incomplete or changed API page')
+            items.extend(page['items'])
+        records = [api_record(item, key) for item in items]
+        if len(records) != expected or len({r['id'] for r in records}) != expected:
+            raise ValueError(f'{key}: incomplete or duplicate API records')
+        sections.append({'id': key, 'title': label, 'count': expected, 'items': records})
+    return {'source': SOURCE, 'retrieved_on': date, 'sections': sections}
 
 
 def save_if_changed(data, output):
@@ -227,8 +335,10 @@ if __name__ == '__main__':
     options = args.parse_args()
     if bool(options.html) == options.fetch:
         args.error('Specify either a saved HTML file or --fetch')
-    html = fetch_public(SOURCE) if options.fetch else options.html.read_text()
-    data = read_portal(html, options.date.isoformat(), fetch_public if options.fetch else None)
+    if options.fetch:
+        data = read_api(json.loads(fetch_public(API)), options.date.isoformat())
+    else:
+        data = read_portal(options.html.read_text(), options.date.isoformat())
     changed = save_if_changed(data, options.output)
     print('Updated' if changed else 'No changes')
     print(', '.join(f'{s["title"]}: {s["count"]}' for s in data['sections']))

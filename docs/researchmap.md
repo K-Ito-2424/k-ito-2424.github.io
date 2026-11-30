@@ -8,15 +8,16 @@ researchmap にある重複した著者表記も、そのまま収録してい�
 
 ## 自動同期
 
-`.github/workflows/publish.yaml` が毎日 06:17 JST（UTC 21:17）に公開ポータルを取得します。
+`.github/workflows/publish.yaml` が毎日 06:17 JST（UTC 21:17）に公式公開API
+`https://api.researchmap.jp/kazuhiro-it` を取得します。
 GitHub Actions の混雑により開始時刻が遅れる場合があります。
 Actions の「Deploy Hugo site」→「Run workflow」でも即時確認できます。
 
 - 公開区分の情報のみを取得します。ログインや外部APIキーは不要です。
-- 一覧の件数が増えて概要欄に収まらない場合は、分類別ページとその次ページを取得します。
+- 取得件数が総件数に届かない場合は、APIの `start` / `limit` を使って続きを取得します。
 - 内容が変わった場合のみビルドし、成功後にデータを main にコミットして同じ実行内で GitHub Pages に公開します。
 - 内容が同じなら日付だけのコミットや再公開は行いません。「最終反映日」は内容が変わった日です。
-- 通信失敗・メンテナンス・件数不一致・重複・想定外のHTMLでは停止し、公開済みのデータは保持します。
+- 通信失敗・メンテナンス・件数不一致・重複・想定外の応答では停止し、公開済みのデータは保持します。
 - 取得エラー時は Actions の実行が失敗になります。ログから原因を確認できます。
 
 GitHub の標準 `GITHUB_TOKEN` で変更を保存します。このトークンによる push は追加の公開実行を
@@ -61,6 +62,7 @@ python3 scripts/import_researchmap.py /path/to/portal.html --date YYYY-MM-DD
 
 標準ライブラリのみで動作します。公開区分のレコードのみを取り込みます。
 画面の総件数と取得件数が合わない場合や必要な分類がない場合は、既存 JSON を更新せず停止します。
-手動HTML取り込みでは全件を含むHTMLが必要です。オンライン取得では分類別ページも取得します。
+手動HTML取り込みでは全件を含むHTMLが必要です。オンライン取得は公式公開APIを使用します。
+HTMLの通常ページは GitHub サーバーから HTTP 403 になるため、自動取得には使用しません。
 所属・連絡先の変更時は `content/authors/admin/_index.md` と
 `layouts/partials/blocks/about.biography.html` も確認してください。
