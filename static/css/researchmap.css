@@ -79,3 +79,5 @@
 .rm-feature-header h3{margin-bottom:0}
 .rm-research-home #new-words>.rm-primary-figure{grid-column:1 / -1}
 .rm-research-home #new-words>.rm-feature-copy{grid-column:1 / -1;max-width:52rem}
+.rm-research-home #complaint-targets>.rm-primary-figure,.rm-research-home #complaint-targets>.rm-secondary-figure{grid-column:1 / -1;order:0}
+.rm-research-home #complaint-targets>.rm-feature-copy{grid-column:1 / -1;max-width:52rem}
