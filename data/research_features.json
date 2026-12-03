@@ -52,17 +52,17 @@
     "year": 2023,
     "url": "https://doi.org/10.31449/inf.v47i3.4758",
     "dataset": "https://github.com/sociocom/JaGUCHI",
-    "figure": "figures/informatica-guchi-1.png",
-    "alt": "Illustration comparing environment-directed and people-directed complaints during the early and later pandemic in 2020 and 2021.",
-    "caption": "Complaint targets over the course of the pandemic. Figure supplied by the author.",
+    "figure": "figures/informatica-guchi-2.png",
+    "alt": "Overview of the complaint dataset with 6,418 tweets and the four target scopes: self, other people, group, and environment.",
+    "caption": "The JaGUCHI dataset and its four complaint target scopes. Figure supplied by the author.",
     "figure_width": 1774,
     "figure_height": 887,
     "figure_secondary": {
-      "src": "figures/informatica-guchi-2.png",
+      "src": "figures/informatica-guchi-1.png",
       "width": 1774,
       "height": 887,
-      "alt": "Overview of the complaint dataset with 6,418 tweets and the four target scopes: self, other people, group, and environment.",
-      "caption": "The JaGUCHI dataset and its four complaint target scopes. Figure supplied by the author."
+      "alt": "Illustration comparing environment-directed and people-directed complaints during the early and later pandemic in 2020 and 2021.",
+      "caption": "Complaint targets over the course of the pandemic. Figure supplied by the author."
     }
   }
 ]
