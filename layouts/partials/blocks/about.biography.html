@@ -27,6 +27,10 @@
       <header class="rm-feature-header">
         <p class="rm-feature-topic">{{ .topic }}</p>
         <h3 id="{{ .id }}-title">{{ .title }}</h3>
+        <div class="rm-paper-reference">
+          <p>{{ .authors }} ({{ .year }}). <a href="{{ .url }}">{{ .paper }}</a>. <span class="rm-paper-venue">{{ .venue }}</span>.</p>
+          <p><a href="{{ .url }}">{{ .url }}</a></p>
+        </div>
       </header>
       <figure class="rm-primary-figure">
         {{ if or .figure_secondary .figure_download }}<a href="{{ .figure | relURL }}" aria-label="View the research figure at full size">{{ end }}
@@ -42,8 +46,7 @@
       {{ end }}
       <div class="rm-feature-copy">
         <p>{{ .summary }}</p><p>{{ .finding }}</p>
-        <div class="rm-paper-reference"><p>{{ .paper }}</p><p class="rm-paper-venue">{{ .venue }} · {{ .year }}</p></div>
-        <div class="rm-paper-links"><a href="{{ .url }}">Read the paper</a>{{ with .dataset }}<a href="{{ . }}">Explore the dataset</a>{{ end }}</div>
+        {{ with .dataset }}<div class="rm-paper-links"><a href="{{ . }}">Explore the dataset</a></div>{{ end }}
       </div>
     </article>
     {{ end }}
